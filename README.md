@@ -67,7 +67,7 @@ Säännöt ovat erillään näkymistä. Siksi ne voi testata helposti.
 
 ## Testaus
 
-Automaattiset testit (Vitest, 32 kpl) ovat tiedostoissa `src/logic/*.test.ts`. Ne testaavat
+Automaattiset testit (Vitest, 33 kpl) ovat tiedostoissa `src/logic/*.test.ts`. Ne testaavat
 - aikojen laskemisen ja päällekkäiset työt
 - säännöt: allergia, ikkunat, työaika, sairas siivooja
 - siivoojien järjestyksen, myös sen, että siivooja ilman matka-aikaa on viimeisenä

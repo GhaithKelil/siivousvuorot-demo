@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { distanceKm } from './areas'
-import { checkAssignment, customerMessage, formatDuration, formatKm, overlaps, rankReplacements, toMinutes } from './schedule'
+import { checkAssignment, customerMessage, formatDuration, formatKm, overlaps, rankReplacements, toMinutes, toTime } from './schedule'
 import { seedState } from './seed'
 import type { Job } from './types'
 
@@ -33,6 +33,11 @@ function findJob(jobs: Job[], id: string): Job {
 describe('time helpers', () => {
   it('converts HH:MM to minutes', () => {
     expect(toMinutes('08:30')).toBe(510)
+  })
+
+  it('converts minutes back to HH:MM with a leading zero', () => {
+    expect(toTime(570)).toBe('09:30')
+    expect(toTime(810)).toBe('13:30')
   })
 
   it('formats durations in Finnish style', () => {

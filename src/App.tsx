@@ -38,9 +38,9 @@ export default function App() {
       <details className="help" open>
         <summary>Näin kokeilet demoa</summary>
         <ol>
-          <li>Valitse listasta Työt ilman siivoojaa työ Asiakas Aalto. Valitse siivooja ja paina Vahvista.</li>
+          <li>Valitse listasta "Työt ilman siivoojaa" työ Asiakas Aalto. Valitse siivooja ja paina Vahvista.</li>
           <li>Paina työtä aikajanalla. Merkitse se aloitetuksi ja sitten valmiiksi.</li>
-          <li>Paina Työntekijä 1:n kohdalla Merkitse sairaaksi. Hänen työnsä tulevat listaan Työt ilman siivoojaa.</li>
+          <li>Paina Työntekijä 1:n kohdalla Merkitse sairaaksi. Hänen työnsä tulevat listaan "Työt ilman siivoojaa".</li>
           <li>Anna työt muille siivoojille. Jos kukaan ei sovi, lisää työ soittolistalle.</li>
         </ol>
         <p>Kaikki tiedot ovat keksittyjä. Muutokset tallentuvat vain tähän selaimeen.</p>

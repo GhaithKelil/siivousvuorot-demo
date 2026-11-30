@@ -11,7 +11,7 @@ export function toMinutes(time: string): number {
 export function toTime(minutes: number): string {
   const h = Math.floor(minutes / 60)
   const m = minutes % 60
-  return h + ':' + String(m).padStart(2, '0')
+  return String(h).padStart(2, '0') + ':' + String(m).padStart(2, '0')
 }
 
 // 345 -> "5 h 45 min"
