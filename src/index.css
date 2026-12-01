@@ -96,9 +96,9 @@ button.danger:hover { background: #a32f17; }
 .panel { background: var(--card); border: 1.5px solid var(--ink); border-radius: 3px; padding: 14px 16px; }
 
 .layout { display: grid; grid-template-columns: minmax(0, 1fr) 370px; gap: 14px; align-items: start; }
-.bottom { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 14px; align-items: start; }
+.side { display: flex; flex-direction: column; gap: 14px; }
 @media (max-width: 1000px) {
-  .layout, .bottom { grid-template-columns: minmax(0, 1fr); }
+  .layout { grid-template-columns: minmax(0, 1fr); }
 }
 
 /* board */
@@ -242,7 +242,7 @@ h3.urgent { color: var(--signal); }
   padding: 0.55rem 0.7rem; font-size: 0.92rem; margin: 0.6rem 0 0.35rem; max-width: 75ch;
 }
 
-.log { list-style: none; margin: 0; padding: 0; max-height: 340px; overflow-y: auto; font-size: 0.9rem; }
+.log { list-style: none; margin: 0; padding: 0; max-height: 280px; overflow-y: auto; font-size: 0.9rem; }
 .log li { display: grid; grid-template-columns: 4.8rem 1fr; gap: 0.5rem; padding: 0.45rem 0; border-bottom: 1px dotted var(--rule); }
 .log li:last-child { border-bottom: none; }
 .log-time { color: var(--ink-soft); font-size: 0.82rem; padding-top: 1px; }

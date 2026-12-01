@@ -55,13 +55,10 @@ export default function App() {
           ) : (
             <Queue state={state} onSelectJob={setSelectedJobId} />
           )}
+          <CallList jobs={state.jobs} dispatch={dispatch} />
+          <EventLog log={state.log} />
         </aside>
       </main>
-
-      <div className="bottom">
-        <CallList jobs={state.jobs} dispatch={dispatch} />
-        <EventLog log={state.log} />
-      </div>
 
       {askReset && (
         <ConfirmDialog
