@@ -28,7 +28,7 @@ export function JobPanel({ job, state, dispatch, onClose }: Props) {
   const extraInfo = specialNeeds(job)
   if (job.notes) extraInfo.push(job.notes)
 
-  // on a phone the details are below the list, so scroll down to them
+  // on a phone, scroll to the details when a job is opened
   const panelRef = useRef<HTMLElement>(null)
   useEffect(() => {
     if (window.innerWidth <= 760) panelRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })

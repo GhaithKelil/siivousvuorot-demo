@@ -16,7 +16,7 @@ Kaikki muutokset näkyvät sivulla "Muutokset".
 - **Vuorot**: päivän aikajana. Jokaisella siivoojalla on oma rivi ja oma väri.
 - **Työpäivä / Koko vuorokausi**: aikajana näyttää joko klo 06–18 tai koko vuorokauden 00–24. Koko vuorokausi rullataan sivulle.
 - **Nyt-viiva**: punainen viiva näyttää kellonajan juuri nyt.
-- **Puhelinversio**: puhelimella aikajanan tilalla on lista. Jokainen siivooja on oma kortti, ja hänen työnsä näkyvät kortin alla. Valikko on ylhäällä. Kun painat työtä, sivu siirtyy työn tietoihin.
+- **Puhelinversio**: puhelimella aikajanan tilalla on lista. Työt ilman siivoojaa ovat ylimpänä. Jokainen siivooja on oma kortti, ja hänen työnsä näkyvät kortin alla. Valikko on ylhäällä. Kun painat työtä, sivu siirtyy työn tietoihin.
 
 Kaikki nimet, osoitteet ja puhelinnumerot ovat keksittyjä. Demossa ei ole kirjautumista.
 
@@ -88,7 +88,7 @@ Automaattiset testit (Vitest, 33 kpl) ovat tiedostoissa `src/logic/*.test.ts`. N
 - asiakasviestin: sairaudesta kerrotaan vain, jos siivooja oli sairas
 - sen, että sääntöjä rikkovaa jakoa ei tallenneta.
 
-GitHub Actions ajaa testit jokaisen pushin jälkeen.
+GitHub Actions ajaa testit jokaisen pushin jälkeen. Demo julkaistaan GitHub Pagesiin käsin (Actions → Run workflow), ja vain jos testit menevät läpi.
 
 Käsin testasin selaimessa
 - tavallisen päivän: työn antaminen, aloitus ja valmis

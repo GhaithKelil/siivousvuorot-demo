@@ -138,7 +138,7 @@ export function Board({ state, selectedJobId, onSelectJob, dispatch }: Props) {
                     >
                       <span className="job-time">
                         <span className="job-start">{job.start}</span> {formatDuration(job.durationMin)}
-                        {job.status === 'started' && <span className="job-state">käynnissä</span>}
+                        {job.status === 'started' && <span className="job-state">aloitettu</span>}
                         {job.status === 'done' && <span className="job-state">valmis</span>}
                       </span>
                       <span className="job-customer">{job.customerName}</span>
@@ -185,7 +185,7 @@ export function Board({ state, selectedJobId, onSelectJob, dispatch }: Props) {
                         <span className="job-start">{job.start}–{toTime(jobEnd(job))}</span>
                         <strong>
                           {job.customerName}
-                          {job.status === 'started' && ' · käynnissä'}
+                          {job.status === 'started' && ' · aloitettu'}
                           {job.status === 'done' && ' · valmis'}
                         </strong>
                         <span className="job-area">

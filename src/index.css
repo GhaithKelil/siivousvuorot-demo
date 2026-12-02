@@ -131,12 +131,6 @@ button.danger:hover { background: #a32f17; }
   display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
   padding: 18px 0 12px; border-bottom: 3px solid var(--ink); margin-bottom: 14px;
 }
-.brand { display: flex; align-items: baseline; gap: 0.6rem; }
-.brand strong { font-size: 1.5rem; font-weight: 700; letter-spacing: -0.01em; }
-.demo-tag {
-  font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em;
-  border: 1.5px solid var(--ink); padding: 0 0.35rem;
-}
 .today { color: var(--ink-soft); text-transform: capitalize; }
 .today span { color: var(--ink); font-weight: 700; margin-left: 0.3rem; }
 
