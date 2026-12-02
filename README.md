@@ -6,7 +6,15 @@ Tämä on pieni demo siivousyrityksen työnjohdolle. Se näyttää yhden päivä
 
 **Poikkeus.** Siivooja on sairas. Hänen työnsä tarvitsevat uuden siivoojan. Demo näyttää, kuka on vapaa. Jos kukaan ei ole vapaa, työ menee soittolistalle. Soittolistalla on valmis viesti asiakkaalle. Jos sairaus merkittiin väärin, sen voi perua. Silloin työt, joita kukaan ei ole vielä ottanut, palaavat siivoojalle.
 
-Kaikki muutokset näkyvät listassa "Muutokset".
+Kaikki muutokset näkyvät sivulla "Muutokset".
+
+## Näkymät
+
+- **Valikko** vasemmalla: Vuorot, Soittolista ja Muutokset. Numero kertoo, montako asiaa odottaa.
+- **Vuorot**: päivän aikajana. Jokaisella siivoojalla on oma rivi ja oma väri.
+- **Työpäivä / Koko vuorokausi**: aikajana näyttää joko klo 06–18 tai koko vuorokauden 00–24. Koko vuorokausi rullataan sivulle.
+- **Nyt-viiva**: punainen viiva näyttää kellonajan juuri nyt.
+- **Puhelinversio**: puhelimella aikajanan tilalla on lista. Jokainen siivooja on oma kortti, ja hänen työnsä näkyvät kortin alla. Valikko on ylhäällä. Kun painat työtä, sivu siirtyy työn tietoihin.
 
 Kaikki nimet, osoitteet ja puhelinnumerot ovat keksittyjä. Demossa ei ole kirjautumista.
 
@@ -59,7 +67,7 @@ src/logic/         säännöt (ei Reactia)
   state.ts         kaikki muutokset kulkevat tämän kautta
   seed.ts          keksityt esimerkkitiedot
   *.test.ts        testit
-src/components/    näkymät (aikajana, lista, työn tiedot, soittolista, muutokset)
+src/components/    näkymät (valikko, aikajana, puhelimen lista, työn tiedot, soittolista, muutokset)
 src/storage.ts     tallennus selaimeen
 ```
 
@@ -83,7 +91,8 @@ Käsin testasin selaimessa
 - sairaan siivoojan kaikki kolme tilannetta (ei ketään, yksi vaihtoehto, kaksi vaihtoehtoa)
 - soittolistan ja muutoslistan
 - että muutokset säilyvät, kun sivu ladataan uudelleen
-- puhelimen näytön.
+- Työpäivä- ja Koko vuorokausi -näkymät
+- puhelinversion: lista, valikko ja työn avaaminen.
 
 ## Mitä puuttuu
 

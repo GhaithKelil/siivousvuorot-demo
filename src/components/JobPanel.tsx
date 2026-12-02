@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { areaName } from '../logic/areas'
 import { formatDuration, formatKm, jobEnd, rankReplacements, specialNeeds, toTime } from '../logic/schedule'
 import type { Action } from '../logic/state'
@@ -28,8 +28,14 @@ export function JobPanel({ job, state, dispatch, onClose }: Props) {
   const extraInfo = specialNeeds(job)
   if (job.notes) extraInfo.push(job.notes)
 
+  // on a phone the details are below the list, so scroll down to them
+  const panelRef = useRef<HTMLElement>(null)
+  useEffect(() => {
+    if (window.innerWidth <= 760) panelRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  }, [])
+
   return (
-    <section className="panel">
+    <section className="panel" ref={panelRef}>
       <button className="link-button back" onClick={onClose}>← Takaisin listaan</button>
 
       <div className="job-head">

@@ -24,7 +24,7 @@ export function CallList({ jobs, dispatch }: Props) {
   }
 
   return (
-    <section className="panel">
+    <section className="panel page-panel">
       <h2>Soittolista</h2>
 
       {toCall.length === 0 && (

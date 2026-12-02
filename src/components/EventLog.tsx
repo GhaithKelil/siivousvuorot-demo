@@ -9,7 +9,7 @@ export function EventLog({ log }: { log: LogEntry[] }) {
   const entries = [...log].reverse()
 
   return (
-    <section className="panel">
+    <section className="panel page-panel">
       <h2>Muutokset</h2>
       {entries.length === 0 && <p className="empty">Muutokset näkyvät tässä.</p>}
       <ul className="log">
