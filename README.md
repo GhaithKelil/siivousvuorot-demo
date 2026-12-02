@@ -1,5 +1,7 @@
 # Siivousvuorot – minidemo
 
+**Kokeile demoa:** https://ghaithkelil.github.io/siivousvuorot-demo/
+
 Tämä on pieni demo siivousyrityksen työnjohdolle. Se näyttää yhden päivän työt.
 
 **Tavallinen päivä.** Työnjohtaja antaa työt siivoojille. Siivooja aloittaa työn ja merkitsee sen valmiiksi.
