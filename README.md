@@ -22,9 +22,11 @@ Kaikki nimet, osoitteet ja puhelinnumerot ovat keksittyjä. Demossa ei ole kirja
 
 ## Käynnistys
 
-Tarvitset Node.js:n (versio 20 tai uudempi).
+Tarvitset Node.js:n (versio 20 tai uudempi) ja Gitin.
 
 ```bash
+git clone https://github.com/GhaithKelil/siivousvuorot-demo.git
+cd siivousvuorot-demo
 npm install
 npm run dev
 ```
