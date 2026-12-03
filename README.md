@@ -6,7 +6,7 @@ Tämä on pieni demo siivousyrityksen työnjohdolle. Se näyttää yhden päivä
 
 **Tavallinen päivä.** Työnjohtaja antaa työt siivoojille. Siivooja aloittaa työn ja merkitsee sen valmiiksi.
 
-**Poikkeus.** Siivooja on sairas. Hänen työnsä tarvitsevat uuden siivoojan. Demo näyttää, kuka on vapaa. Jos kukaan ei ole vapaa, työ menee soittolistalle. Soittolistalla on valmis viesti asiakkaalle. Jos sairaus merkittiin väärin, sen voi perua. Silloin työt, joita kukaan ei ole vielä ottanut, palaavat siivoojalle.
+**Poikkeus.** Siivooja on sairas. Hänen työnsä, jotka eivät ole vielä alkaneet, tarvitsevat uuden siivoojan. Jo alkaneet työt jäävät ennalleen. Demo näyttää, kuka on vapaa. Jos kukaan ei ole vapaa, työ menee soittolistalle. Soittolistalla on valmis viesti asiakkaalle. Jos sairaus merkittiin väärin, sen voi perua. Silloin työt, joita kukaan ei ole vielä ottanut, palaavat siivoojalle.
 
 Kaikki muutokset näkyvät sivulla "Muutokset".
 
@@ -15,7 +15,7 @@ Kaikki muutokset näkyvät sivulla "Muutokset".
 - **Valikko** vasemmalla: Vuorot, Soittolista ja Muutokset. Numero kertoo, montako asiaa odottaa.
 - **Vuorot**: päivän aikajana. Jokaisella siivoojalla on oma rivi ja oma väri.
 - **Työpäivä / Koko vuorokausi**: aikajana näyttää joko klo 06–18 tai koko vuorokauden 00–24. Koko vuorokausi rullataan sivulle.
-- **Nyt-viiva**: punainen viiva näyttää kellonajan juuri nyt.
+- **Demon kello**: ylhäällä voi valita kellonajan (alussa 07:30). Punainen Nyt-viiva näyttää sen. Demo toimii näin samalla tavalla mihin aikaan tahansa.
 - **Puhelinversio**: puhelimella aikajanan tilalla on lista. Työt ilman siivoojaa ovat ylimpänä. Jokainen siivooja on oma kortti, ja hänen työnsä näkyvät kortin alla. Valikko on ylhäällä. Kun painat työtä, sivu siirtyy työn tietoihin.
 
 Kaikki nimet, osoitteet ja puhelinnumerot ovat keksittyjä. Demossa ei ole kirjautumista.
@@ -56,8 +56,9 @@ Demo **varoittaa**, jos
 
 Vapaat siivoojat näytetään tässä järjestyksessä:
 1. ensin ne, jotka ehtivät ajoissa (matka-aika riittää)
-2. sitten lähin siivooja
-3. jos matka on sama, ensin se, jolla on vähemmän töitä.
+2. sitten ne, jotka tuntevat asiakkaan (ovat siivonneet kodin ennen). Heillä on merkki "Tuntee asiakkaan".
+3. sitten lähin siivooja
+4. jos matka on sama, ensin se, jolla on vähemmän töitä.
 
 Demo näyttää myös, miksi muut siivoojat eivät sovi.
 
@@ -79,11 +80,12 @@ Säännöt ovat erillään näkymistä. Siksi ne voi testata helposti.
 
 ## Testaus
 
-Automaattiset testit (Vitest, 33 kpl) ovat tiedostoissa `src/logic/*.test.ts`. Ne testaavat
+Automaattiset testit (Vitest, 38 kpl) ovat tiedostoissa `src/logic/*.test.ts`. Ne testaavat
 - aikojen laskemisen ja päällekkäiset työt
 - säännöt: allergia, ikkunat, työaika, sairas siivooja
 - siivoojien järjestyksen, myös sen, että siivooja ilman matka-aikaa on viimeisenä
-- sairastumisen: työt siirtyvät, mutta valmis työ ei siirry
+- sen, että asiakkaan tunteva siivooja on ensin
+- sairastumisen: työt siirtyvät, mutta valmis tai jo alkanut työ ei siirry
 - sairauden perumisen: vapaat työt palaavat, mutta toiselle annettu työ ei palaa
 - asiakasviestin: sairaudesta kerrotaan vain, jos siivooja oli sairas
 - sen, että sääntöjä rikkovaa jakoa ei tallenneta.

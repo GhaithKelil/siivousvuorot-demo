@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { areaName } from '../logic/areas'
-import { cleanerJobs, formatDuration, jobEnd, specialNeeds, toMinutes, toTime } from '../logic/schedule'
+import { cleanerJobs, formatDuration, jobEnd, jobsToMove, specialNeeds, toMinutes, toTime } from '../logic/schedule'
 import type { Action } from '../logic/state'
 import type { Cleaner, State } from '../logic/types'
 import { ConfirmDialog } from './ConfirmDialog'
@@ -18,12 +18,13 @@ function initials(name: string): string {
 
 type Props = {
   state: State
+  nowMinutes: number // demo clock
   selectedJobId: string | null
   onSelectJob: (id: string) => void
   dispatch: (action: Action) => void
 }
 
-export function Board({ state, selectedJobId, onSelectJob, dispatch }: Props) {
+export function Board({ state, nowMinutes, selectedJobId, onSelectJob, dispatch }: Props) {
   const [sickCandidate, setSickCandidate] = useState<Cleaner | null>(null)
   const [fullDay, setFullDay] = useState(false)
   const scrollRef = useRef<HTMLDivElement>(null)
@@ -63,9 +64,7 @@ export function Board({ state, selectedJobId, onSelectJob, dispatch }: Props) {
     )
   }
 
-  // red line for the current time
-  const now = new Date()
-  const nowMinutes = now.getHours() * 60 + now.getMinutes()
+  // red line for the demo clock
   const showNow = nowMinutes > dayStart && nowMinutes < dayEnd
 
   return (
@@ -206,9 +205,10 @@ export function Board({ state, selectedJobId, onSelectJob, dispatch }: Props) {
         <SickDialog
           cleaner={sickCandidate}
           state={state}
+          nowMinutes={nowMinutes}
           onCancel={() => setSickCandidate(null)}
           onConfirm={() => {
-            dispatch({ type: 'markSick', cleanerId: sickCandidate.id })
+            dispatch({ type: 'markSick', cleanerId: sickCandidate.id, nowMinutes })
             setSickCandidate(null)
           }}
         />
@@ -220,13 +220,16 @@ export function Board({ state, selectedJobId, onSelectJob, dispatch }: Props) {
 type SickDialogProps = {
   cleaner: Cleaner
   state: State
+  nowMinutes: number
   onConfirm: () => void
   onCancel: () => void
 }
 
 // confirm before marking sick
-function SickDialog({ cleaner, state, onConfirm, onCancel }: SickDialogProps) {
-  const affected = cleanerJobs(cleaner.id, state.jobs).filter((j) => j.status !== 'done')
+function SickDialog({ cleaner, state, nowMinutes, onConfirm, onCancel }: SickDialogProps) {
+  const affected = jobsToMove(cleaner.id, state.jobs, nowMinutes)
+  const notDone = cleanerJobs(cleaner.id, state.jobs).filter((j) => j.status !== 'done')
+  const started = notDone.filter((j) => !affected.includes(j))
 
   return (
     <ConfirmDialog
@@ -237,7 +240,7 @@ function SickDialog({ cleaner, state, onConfirm, onCancel }: SickDialogProps) {
       onCancel={onCancel}
     >
       {affected.length === 0 ? (
-        <p>Hänellä ei ole tänään avoimia töitä.</p>
+        <p>Hänellä ei ole enää tänään alkamattomia töitä.</p>
       ) : (
         <>
           <p>Nämä työt tarvitsevat uuden siivoojan:</p>
@@ -249,6 +252,9 @@ function SickDialog({ cleaner, state, onConfirm, onCancel }: SickDialogProps) {
             ))}
           </ul>
         </>
+      )}
+      {started.length > 0 && (
+        <p className="muted small">Jo alkaneet työt jäävät ennalleen: {started.map((j) => j.customerName).join(', ')}</p>
       )}
     </ConfirmDialog>
   )

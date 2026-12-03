@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { distanceKm } from './areas'
-import { checkAssignment, customerMessage, formatDuration, formatKm, overlaps, rankReplacements, toMinutes, toTime } from './schedule'
+import { checkAssignment, customerMessage, formatDuration, formatKm, jobsToMove, overlaps, rankReplacements, toMinutes, toTime } from './schedule'
 import { seedState } from './seed'
 import type { Job } from './types'
 
@@ -18,6 +18,7 @@ function makeJob(changes: Partial<Job>): Job {
     windows: false,
     keyPickup: false,
     notes: '',
+    knownCleanerIds: [],
     cleanerId: null,
     status: 'unassigned',
   }
@@ -161,6 +162,38 @@ describe('rankReplacements when Työntekijä 1 is sick', () => {
     const result = rankReplacements(freedJob, withSick, jobs)
     const all = [...result.suggestions, ...result.rejected]
     expect(all.some((x) => x.cleaner.id === 'c1')).toBe(false)
+  })
+})
+
+describe('own cleaner first', () => {
+  it('puts a cleaner who knows the customer first, even if another is closer', () => {
+    // Työntekijä 6 is closer to Asiakas Berg, but Työntekijä 4 has cleaned there before
+    const { cleaners, jobs } = seedState()
+    const result = rankReplacements(findJob(jobs, 'j15'), cleaners, jobs)
+    const names = result.suggestions.map((s) => s.cleaner.name)
+    expect(names).toEqual(['Työntekijä 4', 'Työntekijä 6'])
+    expect(result.suggestions[0].knowsCustomer).toBe(true)
+    expect(result.suggestions[1].knowsCustomer).toBe(false)
+  })
+
+  it('still puts a cleaner with no time to travel last, even if they know the customer', () => {
+    const { cleaners } = seedState()
+    const a = { ...cleaners[3], id: 'a', homeArea: '00100' }
+    const b = { ...cleaners[3], id: 'b', homeArea: '00100' }
+    // b knows the customer, but has a job far away ending right before
+    const bFar = makeJob({ id: 'far', start: '11:00', postalCode: '01300', cleanerId: 'b', status: 'assigned' })
+    const job = makeJob({ start: '12:00', knownCleanerIds: ['b'] })
+    const result = rankReplacements(job, [a, b], [bFar])
+    expect(result.suggestions.map((s) => s.cleaner.id)).toEqual(['a', 'b'])
+  })
+})
+
+describe('jobsToMove', () => {
+  it('only returns jobs that have not started yet', () => {
+    const { jobs } = seedState()
+    expect(jobsToMove('c1', jobs, 7 * 60).map((j) => j.id)).toEqual(['j1', 'j2', 'j3'])
+    expect(jobsToMove('c1', jobs, 11 * 60).map((j) => j.id)).toEqual(['j2', 'j3'])
+    expect(jobsToMove('c1', jobs, 16 * 60)).toEqual([])
   })
 })
 

@@ -11,13 +11,13 @@ const cleaners: Cleaner[] = [
 ]
 
 const assigned: JobStatus = 'assigned'
-const defaults = { hasPets: false, windows: false, keyPickup: false, notes: '', status: assigned }
+const defaults = { hasPets: false, windows: false, keyPickup: false, notes: '', knownCleanerIds: [] as string[], status: assigned }
 
 const jobs: Job[] = [
   // Työntekijä 1 gets sick in the demo. j1: nobody free, j2: one option, j3: two
   { ...defaults, id: 'j1', customerName: 'Asiakas Koivu', customerPhone: '040 000 0101', address: 'Katu 1', postalCode: '00510', start: '08:30', durationMin: 120, hasPets: true, notes: 'Kissa, ei saa päästää ulos', cleanerId: 'c1' },
-  { ...defaults, id: 'j2', customerName: 'Asiakas Lehto', customerPhone: '040 000 0102', address: 'Katu 2', postalCode: '00100', start: '11:00', durationMin: 180, windows: true, cleanerId: 'c1' },
-  { ...defaults, id: 'j3', customerName: 'Asiakas Mänty', customerPhone: '040 000 0103', address: 'Katu 3', postalCode: '00380', start: '15:00', durationMin: 60, hasPets: true, keyPickup: true, notes: 'Koira kotona, avain toimistolta', cleanerId: 'c1' },
+  { ...defaults, id: 'j2', customerName: 'Asiakas Lehto', customerPhone: '040 000 0102', address: 'Katu 2', postalCode: '00100', start: '11:00', durationMin: 180, windows: true, knownCleanerIds: ['c2'], cleanerId: 'c1' },
+  { ...defaults, id: 'j3', customerName: 'Asiakas Mänty', customerPhone: '040 000 0103', address: 'Katu 3', postalCode: '00380', start: '15:00', durationMin: 60, hasPets: true, keyPickup: true, notes: 'Koira kotona, avain toimistolta', knownCleanerIds: ['c4'], cleanerId: 'c1' },
 
   { ...defaults, id: 'j4', customerName: 'Asiakas Niemi', customerPhone: '040 000 0104', address: 'Katu 4', postalCode: '00200', start: '08:00', durationMin: 120, cleanerId: 'c2' },
   { ...defaults, id: 'j5', customerName: 'Asiakas Ojala', customerPhone: '040 000 0105', address: 'Katu 5', postalCode: '00100', start: '14:00', durationMin: 120, cleanerId: 'c2' },
@@ -36,7 +36,7 @@ const jobs: Job[] = [
 
   // no cleaner yet
   { ...defaults, id: 'j14', customerName: 'Asiakas Aalto', customerPhone: '040 000 0114', address: 'Katu 14', postalCode: '00700', start: '12:00', durationMin: 60, notes: 'Uusi asiakas, ensimmäinen käynti', cleanerId: null, status: 'unassigned' },
-  { ...defaults, id: 'j15', customerName: 'Asiakas Berg', customerPhone: '040 000 0115', address: 'Katu 15', postalCode: '00510', start: '15:00', durationMin: 60, windows: true, cleanerId: null, status: 'unassigned' },
+  { ...defaults, id: 'j15', customerName: 'Asiakas Berg', customerPhone: '040 000 0115', address: 'Katu 15', postalCode: '00510', start: '15:00', durationMin: 60, windows: true, knownCleanerIds: ['c4'], cleanerId: null, status: 'unassigned' },
 ]
 
 // copies so the original data doesn't change

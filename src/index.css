@@ -158,8 +158,8 @@ button.danger:hover { background: #a32f17; }
   content: ''; display: inline-block; width: 14px; height: 11px;
   margin-right: 0.35rem; vertical-align: -1px; border: 1.5px solid var(--ink);
 }
-.legend-item.assigned::before { background: var(--c0); }
-.legend-item.started::before { background: repeating-linear-gradient(135deg, var(--c0) 0 3px, var(--ink) 3px 4px); }
+.legend-item.assigned::before { background: var(--paper-dark); }
+.legend-item.started::before { background: repeating-linear-gradient(135deg, var(--paper-dark) 0 3px, var(--ink) 3px 4px); }
 .legend-item.done::before { background: var(--card); border-style: dashed; }
 
 .board-scroll { overflow-x: auto; }
@@ -346,3 +346,20 @@ h3.urgent { color: var(--signal); }
   .panel-title { padding: 10px 12px; }
   .legend { width: 100%; }
 }
+
+/* "Tuntee asiakkaan" label */
+.known-label {
+  margin-left: 0.45rem; font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
+  background: var(--c1); border: 1.5px solid var(--ink); padding: 0 0.35rem; vertical-align: 1px;
+}
+
+/* demo clock in the top bar */
+.clock { display: inline-flex; align-items: center; gap: 0.5rem; color: var(--ink-soft); }
+.clock select {
+  font: inherit; font-weight: 600; color: var(--ink); background: var(--card);
+  border: 1.5px solid var(--ink); border-radius: 3px; padding: 0.25rem 0.4rem;
+}
+.clock select:focus-visible { outline: 3px solid var(--c2); outline-offset: 2px; }
+
+.labels { display: flex; flex-wrap: wrap; gap: 4px; margin: 3px 0; }
+.labels .best-label, .labels .known-label { margin-left: 0; }

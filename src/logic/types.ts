@@ -31,6 +31,7 @@ export type Job = {
   windows: boolean
   keyPickup: boolean
   notes: string
+  knownCleanerIds: string[] // cleaners who have cleaned this home before
   cleanerId: string | null
   status: JobStatus
   // set if the cleaner got sick

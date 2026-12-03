@@ -138,6 +138,7 @@ export type Suggestion = {
   freeTo: string
   warnings: string[]
   tooLittleTime: boolean
+  knowsCustomer: boolean // has cleaned this home before
 }
 
 export type Rejected = {
@@ -145,7 +146,7 @@ export type Rejected = {
   reasons: string[]
 }
 
-// sort: has time first, then distance, then less work
+// sort: has time first, then knows the customer, then distance, then less work
 export function rankReplacements(job: Job, cleaners: Cleaner[], jobs: Job[]) {
   const suggestions: Suggestion[] = []
   const rejected: Rejected[] = []
@@ -180,16 +181,25 @@ export function rankReplacements(job: Job, cleaners: Cleaner[], jobs: Job[]) {
       freeTo: check.nextJob ? check.nextJob.start : cleaner.workEnd,
       warnings: check.warnings,
       tooLittleTime: check.tooLittleTime,
+      knowsCustomer: job.knownCleanerIds.includes(cleaner.id),
     })
   }
 
   suggestions.sort((a, b) => {
     if (a.tooLittleTime !== b.tooLittleTime) return a.tooLittleTime ? 1 : -1
+    if (a.knowsCustomer !== b.knowsCustomer) return a.knowsCustomer ? -1 : 1
     if (a.distanceKm !== b.distanceKm) return a.distanceKm - b.distanceKm
     return a.bookedMin - b.bookedMin
   })
 
   return { suggestions, rejected }
+}
+
+// when a cleaner gets sick, only jobs that have not started yet need a new cleaner
+export function jobsToMove(cleanerId: string, jobs: Job[], nowMinutes: number): Job[] {
+  return cleanerJobs(cleanerId, jobs).filter(
+    (j) => j.status === 'assigned' && toMinutes(j.start) >= nowMinutes,
+  )
 }
 
 // only mention sickness if the cleaner was sick

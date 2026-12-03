@@ -133,7 +133,12 @@ function Suggestions({ job, state, dispatch }: SuggestionsProps) {
             <div className="suggestion-row">
               <div>
                 <strong>{s.cleaner.name}</strong>
-                {index === 0 && !s.tooLittleTime && <span className="best-label">Paras</span>}
+                {(index === 0 && !s.tooLittleTime) || s.knowsCustomer ? (
+                  <div className="labels">
+                    {index === 0 && !s.tooLittleTime && <span className="best-label">Paras</span>}
+                    {s.knowsCustomer && <span className="known-label">Tuntee asiakkaan</span>}
+                  </div>
+                ) : null}
                 <div className="muted small">
                   Vapaa {s.freeFrom}–{s.freeTo} · {formatKm(s.distanceKm)} · töitä {formatDuration(s.bookedMin)}
                 </div>
@@ -183,7 +188,7 @@ function Suggestions({ job, state, dispatch }: SuggestionsProps) {
         </details>
       )}
 
-      <p className="muted small">Ensin ne, jotka ehtivät ajoissa. Sitten lähin siivooja. Jos matka on sama, ensin se, jolla on vähemmän töitä.</p>
+      <p className="muted small">Ensin ne, jotka ehtivät ajoissa. Sitten ne, jotka tuntevat asiakkaan. Sitten lähin siivooja. Jos matka on sama, ensin se, jolla on vähemmän töitä.</p>
     </div>
   )
 }

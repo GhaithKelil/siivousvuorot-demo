@@ -14,10 +14,11 @@ function lastLog(state: State): string {
 }
 
 const noNotify = { notifyCleaner: false, notifyCustomer: false }
+const MORNING = 7 * 60 // 07:00, before any job starts
 
 describe('reducer', () => {
   it('marking a cleaner sick frees their open jobs and writes a log line', () => {
-    const state = reducer(seedState(), { type: 'markSick', cleanerId: 'c1' })
+    const state = reducer(seedState(), { type: 'markSick', cleanerId: 'c1', nowMinutes: MORNING })
 
     expect(state.cleaners[0].sick).toBe(true)
     const freed = state.jobs.filter((j) => j.sickCleanerId === 'c1')
@@ -34,12 +35,12 @@ describe('reducer', () => {
     let state = seedState()
     state = reducer(state, { type: 'start', jobId: 'j1' })
     state = reducer(state, { type: 'done', jobId: 'j1' })
-    state = reducer(state, { type: 'markSick', cleanerId: 'c1' })
+    state = reducer(state, { type: 'markSick', cleanerId: 'c1', nowMinutes: MORNING })
     expect(findJob(state, 'j1').status).toBe('done')
   })
 
   it('logs whose job a replacement took and who was notified', () => {
-    let state = reducer(seedState(), { type: 'markSick', cleanerId: 'c1' })
+    let state = reducer(seedState(), { type: 'markSick', cleanerId: 'c1', nowMinutes: MORNING })
     state = reducer(state, { type: 'assign', jobId: 'j2', cleanerId: 'c2', notifyCleaner: true, notifyCustomer: false })
     expect(findJob(state, 'j2').cleanerId).toBe('c2')
     expect(lastLog(state)).toContain('Ennen Työntekijä 1 (sairas)')
@@ -54,7 +55,7 @@ describe('reducer', () => {
   })
 
   it('moves a job through the call list', () => {
-    let state = reducer(seedState(), { type: 'markSick', cleanerId: 'c1' })
+    let state = reducer(seedState(), { type: 'markSick', cleanerId: 'c1', nowMinutes: MORNING })
     state = reducer(state, { type: 'callCustomer', jobId: 'j1' })
     expect(findJob(state, 'j1').status).toBe('call_customer')
     state = reducer(state, { type: 'rescheduled', jobId: 'j1' })
@@ -71,14 +72,32 @@ describe('reducer', () => {
   })
 
   it('reset brings back the original data', () => {
-    const state = reducer(seedState(), { type: 'markSick', cleanerId: 'c1' })
+    const state = reducer(seedState(), { type: 'markSick', cleanerId: 'c1', nowMinutes: MORNING })
     expect(reducer(state, { type: 'reset' })).toEqual(seedState())
+  })
+})
+
+describe('sick in the middle of the day', () => {
+  it('does not move a job that has already started', () => {
+    // at 11:00 the 08:30 job has already started, 11:00 and 15:00 have not
+    const state = reducer(seedState(), { type: 'markSick', cleanerId: 'c1', nowMinutes: 11 * 60 })
+    expect(findJob(state, 'j1').cleanerId).toBe('c1')
+    expect(findJob(state, 'j1').status).toBe('assigned')
+    expect(findJob(state, 'j2').status).toBe('unassigned')
+    expect(findJob(state, 'j3').status).toBe('unassigned')
+    expect(lastLog(state)).toBe('Työntekijä 1 on sairas. 2 työtä tarvitsee uuden siivoojan. 1 työ on jo alkanut, ne jäävät ennalleen.')
+  })
+
+  it('moves nothing if every job has already started', () => {
+    const state = reducer(seedState(), { type: 'markSick', cleanerId: 'c1', nowMinutes: 17 * 60 })
+    expect(state.jobs.filter((j) => j.sickCleanerId === 'c1')).toHaveLength(0)
+    expect(state.cleaners[0].sick).toBe(true)
   })
 })
 
 describe('undo sick', () => {
   it('gives all waiting jobs back to the cleaner', () => {
-    let state = reducer(seedState(), { type: 'markSick', cleanerId: 'c1' })
+    let state = reducer(seedState(), { type: 'markSick', cleanerId: 'c1', nowMinutes: MORNING })
     state = reducer(state, { type: 'undoSick', cleanerId: 'c1' })
 
     expect(state.cleaners[0].sick).toBe(false)
@@ -91,7 +110,7 @@ describe('undo sick', () => {
   })
 
   it('returns a job from the call list too', () => {
-    let state = reducer(seedState(), { type: 'markSick', cleanerId: 'c1' })
+    let state = reducer(seedState(), { type: 'markSick', cleanerId: 'c1', nowMinutes: MORNING })
     state = reducer(state, { type: 'callCustomer', jobId: 'j1' })
     state = reducer(state, { type: 'undoSick', cleanerId: 'c1' })
     expect(findJob(state, 'j1').cleanerId).toBe('c1')
@@ -99,7 +118,7 @@ describe('undo sick', () => {
   })
 
   it('keeps jobs that are already with a new cleaner or moved to another day', () => {
-    let state = reducer(seedState(), { type: 'markSick', cleanerId: 'c1' })
+    let state = reducer(seedState(), { type: 'markSick', cleanerId: 'c1', nowMinutes: MORNING })
     state = reducer(state, { type: 'assign', jobId: 'j2', cleanerId: 'c2', ...noNotify })
     state = reducer(state, { type: 'callCustomer', jobId: 'j1' })
     state = reducer(state, { type: 'rescheduled', jobId: 'j1' })

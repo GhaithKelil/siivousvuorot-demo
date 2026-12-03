@@ -2,7 +2,7 @@
 import { seedState } from './logic/seed'
 import type { State } from './logic/types'
 
-const KEY = 'siivousvuorot-demo-v2'
+const KEY = 'siivousvuorot-demo-v3'
 
 export function loadState(): State {
   try {

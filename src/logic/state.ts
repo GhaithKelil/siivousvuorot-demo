@@ -1,5 +1,5 @@
 // all changes go through here and get logged
-import { checkAssignment } from './schedule'
+import { checkAssignment, cleanerJobs, jobsToMove } from './schedule'
 import { seedState } from './seed'
 import type { Job, State } from './types'
 
@@ -11,7 +11,7 @@ export type Action =
   | { type: 'unassign'; jobId: string }
   | { type: 'start'; jobId: string }
   | { type: 'done'; jobId: string }
-  | { type: 'markSick'; cleanerId: string }
+  | { type: 'markSick'; cleanerId: string; nowMinutes: number }
   | { type: 'undoSick'; cleanerId: string }
   | { type: 'callCustomer'; jobId: string }
   | { type: 'rescheduled'; jobId: string }
@@ -46,11 +46,14 @@ export function reducer(state: State, action: Action): State {
     const cleaner = state.cleaners.find((c) => c.id === action.cleanerId)
     if (!cleaner || cleaner.sick) return state
 
-    // unfinished jobs go back to the list
-    let moved = 0
+    // jobs that have not started yet go back to the list, earlier jobs stay
+    const toMove = jobsToMove(cleaner.id, state.jobs, action.nowMinutes)
+    const ids = toMove.map((j) => j.id)
+    const notDone = cleanerJobs(cleaner.id, state.jobs).filter((j) => j.status !== 'done')
+    const alreadyStarted = notDone.length - toMove.length
+
     const jobs = state.jobs.map((j) => {
-      if (j.cleanerId === cleaner.id && (j.status === 'assigned' || j.status === 'started')) {
-        moved++
+      if (ids.includes(j.id)) {
         const freedJob: Job = { ...j, cleanerId: null, status: 'unassigned', sickCleanerId: cleaner.id }
         return freedJob
       }
@@ -58,7 +61,11 @@ export function reducer(state: State, action: Action): State {
     })
     const cleaners = state.cleaners.map((c) => (c.id === cleaner.id ? { ...c, sick: true } : c))
 
-    return addLog({ ...state, cleaners, jobs }, cleaner.name + ' on sairas. ' + jobCount(moved) + ' tarvitsee uuden siivoojan.')
+    let text = cleaner.name + ' on sairas. ' + jobCount(toMove.length) + ' tarvitsee uuden siivoojan.'
+    if (alreadyStarted > 0) {
+      text += ' ' + jobCount(alreadyStarted) + ' on jo alkanut, ne jäävät ennalleen.'
+    }
+    return addLog({ ...state, cleaners, jobs }, text)
   }
 
   if (action.type === 'undoSick') {
